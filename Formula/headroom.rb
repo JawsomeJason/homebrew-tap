@@ -1,17 +1,27 @@
 class Headroom < Formula
-  desc "Check whether this Mac can take one more heavy process without memory pressure"
+  desc "Check whether this machine has room for one more heavy process"
   homepage "https://github.com/JawsomeJason/headroom"
-  url "https://github.com/JawsomeJason/headroom/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "d5242dc651e500e5b453d92530ea70ca06351239f72db98d874b1660f34bd529"
+  url "https://github.com/JawsomeJason/headroom/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "bc785dd75d0ea279824790cc6b3b33e7d122ac3cfe1d9381f3aafbdd2211194c"
   license "MIT"
-
-  depends_on :macos
+  head "https://github.com/JawsomeJason/headroom.git", branch: "main"
 
   def install
+    if OS.mac?
+      system ENV.cc, "-O2", "-o", libexec/"headroom-footprint", "libexec/headroom-footprint.c"
+    end
+    inreplace "bin/headroom", "@LIBEXEC@", libexec
     bin.install "bin/headroom"
+    man1.install "man/headroom.1"
+    pkgshare.install "schema/headroom.schema.json"
   end
 
   test do
-    assert_match "headroom 0.1.1", shell_output("#{bin}/headroom --version")
+    assert_match "headroom #{version}", shell_output("#{bin}/headroom --version")
+    assert_match "Usage: headroom", shell_output("#{bin}/headroom --help")
+    assert_match "unknown argument", shell_output("#{bin}/headroom --bogus 2>&1", 2)
+    output = shell_output("#{bin}/headroom --json", [0, 1])
+    assert_match "\"schema_version\":1", output
+    assert_match(/"ok":(true|false)/, output)
   end
 end
