@@ -8,6 +8,7 @@ class Headroom < Formula
 
   def install
     if OS.mac?
+      libexec.mkpath
       system ENV.cc, "-O2", "-o", libexec/"headroom-footprint", "libexec/headroom-footprint.c"
     end
     inreplace "bin/headroom", "@LIBEXEC@", libexec
