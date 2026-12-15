@@ -21,7 +21,8 @@ class Headroom < Formula
     assert_match "headroom #{version}", shell_output("#{bin}/headroom --version")
     assert_match "Usage: headroom", shell_output("#{bin}/headroom --help")
     assert_match "unknown argument", shell_output("#{bin}/headroom --bogus 2>&1", 2)
-    output = shell_output("#{bin}/headroom --json", [0, 1])
+    # exit 0 (ok) or 1 (no room) are both valid answers on a build machine
+    output = shell_output("#{bin}/headroom --json; test $? -le 1")
     assert_match "\"schema_version\":1", output
     assert_match(/"ok":(true|false)/, output)
   end
