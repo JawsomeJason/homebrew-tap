@@ -2,7 +2,7 @@ class Headroom < Formula
   desc "Check whether this machine has room for one more heavy process"
   homepage "https://github.com/JawsomeJason/headroom"
   url "https://github.com/JawsomeJason/headroom/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "2e5cf6b1c8e0ba5edd65282e6826afd7dbbfd98f3cbb91d495cd6afa7431a476"
+  sha256 "49d03e1e9d6e0cd7a3d5824c917e95bbece18de569745e14fe123a35c01fe12c"
   license "MIT"
   head "https://github.com/JawsomeJason/headroom.git", branch: "main"
 
